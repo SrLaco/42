@@ -1,40 +1,45 @@
-#!usr/bin/env python3
+#!/usr/bin/env python3
 import random
 
 
 def gen_player_achievements(achievements: list[str]) -> set[str]:
-    qt = random.randint(0, 7)
+    qt = random.randint(5, 10)
     achievements_set: set[str] = set(random.sample(achievements, qt))
     return achievements_set
 
 
 def main() -> None:
     achievements: list[str] = [
-        'Crafting Genius', 'Strategist', 'World Savior', 'Speed Runner',
-        'Survivor', 'Master Explorer', 'Treasure Hunter', 'Unstoppable',
-        'First Steps', 'Collector Supreme', 'Untouchable', 'Sharp Mind',
-        'Boss Slayer'
+        'Crafting Genius', 'World Savior', 'Master Explorer',
+        'Collector Supreme', 'Untouchable', 'Boss Slayer',
+        'Strategist', 'Speed Runner', 'Survivor', 'Treasure Hunter',
+        'Unstoppable', 'Hidden Path Finder', 'First Steps', 'Sharp Mind'
     ]
-    players: dict[str, set[str]] = {
-        'Alice': gen_player_achievements(achievements),
-        'Bob': gen_player_achievements(achievements),
-        'Charlie': gen_player_achievements(achievements),
-        'Dylan': gen_player_achievements(achievements)
-    }
+    players: list[tuple[str, set[str]]] = [
+        ('Alice', gen_player_achievements(achievements)),
+        ('Bob', gen_player_achievements(achievements)),
+        ('Charlie', gen_player_achievements(achievements)),
+        ('Dylan', gen_player_achievements(achievements))
+    ]
     print("=== Achievement Tracker System ===")
     print()
-    for name, achievements_set in players.items():
-        print(f"Player {name}: {achievements_set}")
+    for name, achieved in players:
+        print(f"Player {name}: {achieved}")
     print()
-    print(f"All distinct achievements: {set(achievements)}")
+    distinct: set[str] = set.union(*[a for _, a in players])
+    print(f"All distinct achievements: {distinct}")
     print()
-    print(f"Common achievements:{set.intersection(*players.values())}")
+    common: set[str] = set.intersection(*[a for _, a in players])
+    print(f"Common achievements: {common}")
     print()
-    for name, achievements_set in players.items():
-        print(f"Only {name} has: {achievements_set.difference(set.intersection(*players.values()))}")
+    for name, achieved in players:
+        others: set[str] = set.union(
+            *[a for p, a in players if p != name]
+        )
+        print(f"Only {name} has: {achieved - others}")
     print()
-    for name, achievements_set in players.items():
-        print(f"{name} is missing: {set(achievements).difference(achievements_set)}")
+    for name, achieved in players:
+        print(f"{name} is missing: {set(achievements) - achieved}")
 
 
 if __name__ == "__main__":

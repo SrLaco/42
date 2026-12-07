@@ -28,7 +28,7 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
     return inv
 
 
-def analyze_inventory(inv: dict[str, int]) -> None:
+def show_inventory(inv: dict[str, int]) -> None:
     print(f"Got inventory: {inv}")
 
     item_list: list[str] = list(inv.keys())
@@ -57,7 +57,7 @@ def main() -> None:
     print("=== Inventory System Analysis ===")
     inventory = parse_inventory(sys.argv[1:])
     if inventory:
-        analyze_inventory(inventory)
+        show_inventory(inventory)
         inventory.update({"magic_item": 1})
         print(f"Updated inventory: {inventory}")
 
