@@ -30,7 +30,7 @@ def main() -> None:
     print(res1)
     print()
     print("Using 'secure_archive' to read from an inaccessible file:")
-    res2: tuple[bool, str] = secure_archive("/etc/master.passwd")
+    res2: tuple[bool, str] = secure_archive("crypt.txt")
     print(res2)
     print()
     print("Using 'secure_archive' to read from a regular file:")
