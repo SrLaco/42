@@ -6,18 +6,15 @@
 /*   By: cade-mou <cade-mou@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 22:35:43 by cade-mou          #+#    #+#             */
-/*   Updated: 2026/06/25 22:41:48 by cade-mou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:07:32 by cade-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_putstr_fd(char *s, int fd)
+void	ft_putstr(char *s)
 {
-	int	i;
-
-	i = 0;
-	while (s[i] != '\0')
-		ft_putchar_fd(s[i++], fd);
+	while (*s != '\0')
+		ft_putchar(*s++);
 	return ;
 }
